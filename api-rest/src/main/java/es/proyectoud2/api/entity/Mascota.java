@@ -22,7 +22,7 @@ public class Mascota {
  @OneToMany(mappedBy="mascota",fetch=FetchType.EAGER) @JsonManagedReference("mascota-consultas") private Set<Consulta> consultas=new HashSet<>();
  public Integer getId(){return id;} public void setId(Integer v){id=v;}
  public Cliente getCliente(){return cliente;} public void setCliente(Cliente v){cliente=v; if(v!=null) clienteId=v.getId();}
- public Integer getClienteId(){return clienteId;} public void setClienteId(Integer v){clienteId=v;}
+ public Integer getClienteId(){return cliente!=null?cliente.getId():clienteId;} public void setClienteId(Integer v){clienteId=v;}
  public String getNombre(){return nombre;} public void setNombre(String v){nombre=v;}
  public String getRaza(){return raza;} public void setRaza(String v){raza=v;}
  public LocalDate getFechaNacimiento(){return fechaNacimiento;} public void setFechaNacimiento(LocalDate v){fechaNacimiento=v;}
