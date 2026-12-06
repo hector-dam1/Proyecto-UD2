@@ -1,0 +1,207 @@
+{
+  "info": {
+    "name": "Proyecto UD2 - API REST Gestión Veterinaria",
+    "description": "Pruebas CRUD para Cliente, Mascota y Consulta. Configura baseUrl antes de ejecutar. Ejecuta DELETE solo con registros de prueba.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080/gestion-veterinaria"
+    },
+    {
+      "key": "idCliente",
+      "value": "1"
+    },
+    {
+      "key": "idMascota",
+      "value": "1"
+    },
+    {
+      "key": "idConsulta",
+      "value": "1"
+    }
+  ],
+  "item": [
+    {
+      "name": "Cliente",
+      "item": [
+        {
+          "name": "GET - Obtener todos",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/cliente"
+          }
+        },
+        {
+          "name": "POST - Crear",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"dniNif\": \"12345678Z\",\n  \"nombre\": \"Ana\",\n  \"apellidos\": \"García López\",\n  \"telefono\": \"+34600111222\",\n  \"direccion\": \"Calle Mayor 10\",\n  \"email\": \"ana@example.com\"\n}"
+            },
+            "url": "{{baseUrl}}/cliente"
+          }
+        },
+        {
+          "name": "GET - Obtener por ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/cliente/{{idCliente}}"
+          }
+        },
+        {
+          "name": "PUT - Actualizar",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"dniNif\": \"12345678Z\",\n  \"nombre\": \"Ana\",\n  \"apellidos\": \"García López\",\n  \"telefono\": \"+34600111222\",\n  \"direccion\": \"Calle Mayor 10\",\n  \"email\": \"ana@example.com\"\n}"
+            },
+            "url": "{{baseUrl}}/cliente/{{idCliente}}"
+          }
+        },
+        {
+          "name": "DELETE - Eliminar",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/cliente/{{idCliente}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Mascota",
+      "item": [
+        {
+          "name": "GET - Obtener todos",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/mascota"
+          }
+        },
+        {
+          "name": "POST - Crear",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cliente\": {\n    \"id\": 1\n  },\n  \"nombre\": \"Toby\",\n  \"raza\": \"Labrador\",\n  \"fechaNacimiento\": \"2021-05-10\",\n  \"fechaDefuncion\": null,\n  \"numChip\": \"CHIP-UD6-001\",\n  \"peso\": 18.5,\n  \"estado\": \"Buen estado\"\n}"
+            },
+            "url": "{{baseUrl}}/mascota"
+          }
+        },
+        {
+          "name": "GET - Obtener por ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/mascota/{{idMascota}}"
+          }
+        },
+        {
+          "name": "PUT - Actualizar",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cliente\": {\n    \"id\": 1\n  },\n  \"nombre\": \"Toby\",\n  \"raza\": \"Labrador\",\n  \"fechaNacimiento\": \"2021-05-10\",\n  \"fechaDefuncion\": null,\n  \"numChip\": \"CHIP-UD6-001\",\n  \"peso\": 18.5,\n  \"estado\": \"Buen estado\"\n}"
+            },
+            "url": "{{baseUrl}}/mascota/{{idMascota}}"
+          }
+        },
+        {
+          "name": "DELETE - Eliminar",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/mascota/{{idMascota}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Consulta",
+      "item": [
+        {
+          "name": "GET - Obtener todos",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/consulta"
+          }
+        },
+        {
+          "name": "POST - Crear",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cliente\": {\n    \"id\": 1\n  },\n  \"mascota\": {\n    \"id\": 1\n  },\n  \"idVeterinario\": 1,\n  \"fecha\": \"2026-12-10T10:30:00\",\n  \"nota\": \"Revisión general\",\n  \"estado\": \"Pendiente\"\n}"
+            },
+            "url": "{{baseUrl}}/consulta"
+          }
+        },
+        {
+          "name": "GET - Obtener por ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/consulta/{{idConsulta}}"
+          }
+        },
+        {
+          "name": "PUT - Actualizar",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cliente\": {\n    \"id\": 1\n  },\n  \"mascota\": {\n    \"id\": 1\n  },\n  \"idVeterinario\": 1,\n  \"fecha\": \"2026-12-10T10:30:00\",\n  \"nota\": \"Revisión general\",\n  \"estado\": \"Pendiente\"\n}"
+            },
+            "url": "{{baseUrl}}/consulta/{{idConsulta}}"
+          }
+        },
+        {
+          "name": "DELETE - Eliminar",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/consulta/{{idConsulta}}"
+          }
+        }
+      ]
+    }
+  ]
+}
