@@ -12,19 +12,17 @@ import java.util.List;
 @Entity
 @Table(name="Mascota")
 public class Mascota {
-    @Id @GeneratedValue(strategy=GenerationType.IDENTITY)
-    @Column(name="ID_Mascota") private Integer id;
-    @ManyToOne(fetch=FetchType.LAZY, optional=false) @JoinColumn(name="ID_Cliente", nullable=false)
+    @Id @GeneratedValue(strategy=GenerationType.IDENTITY) @Column(name="ID_Mascota") private Integer id;
+    @ManyToOne(fetch=FetchType.EAGER,optional=false) @JoinColumn(name="ID_Cliente",nullable=false)
     @JsonBackReference("cliente-mascotas") private Cliente cliente;
-    @NotBlank @Size(max=60) @Column(name="Nombre", nullable=false, length=60) private String nombre;
-    @NotBlank @Size(max=80) @Column(name="Raza", nullable=false, length=80) private String raza;
-    @NotNull @Column(name="Fecha_Nacimiento", nullable=false) private LocalDate fechaNacimiento;
+    @NotBlank @Size(max=60) @Column(name="Nombre",nullable=false,length=60) private String nombre;
+    @NotBlank @Size(max=80) @Column(name="Raza",nullable=false,length=80) private String raza;
+    @NotNull @Column(name="Fecha_Nacimiento",nullable=false) private LocalDate fechaNacimiento;
     @Column(name="Fecha_Defuncion") private LocalDate fechaDefuncion;
-    @NotBlank @Size(max=30) @Column(name="Num_Chip", nullable=false, unique=true, length=30) private String numChip;
-    @DecimalMin("0.01") @Column(name="Peso", precision=6, scale=2) private BigDecimal peso;
-    @Column(name="Estado", length=500) private String estado;
-    @OneToMany(mappedBy="mascota") @JsonManagedReference("mascota-consultas")
-    private List<Consulta> consultas = new ArrayList<>();
+    @NotBlank @Size(max=30) @Column(name="Num_Chip",nullable=false,unique=true,length=30) private String numChip;
+    @DecimalMin("0.01") @Column(name="Peso",precision=6,scale=2) private BigDecimal peso;
+    @Column(name="Estado",length=500) private String estado;
+    @OneToMany(mappedBy="mascota",fetch=FetchType.EAGER) @JsonManagedReference("mascota-consultas") private List<Consulta> consultas=new ArrayList<>();
     public Integer getId(){return id;} public void setId(Integer v){id=v;}
     public Cliente getCliente(){return cliente;} public void setCliente(Cliente v){cliente=v;}
     public String getNombre(){return nombre;} public void setNombre(String v){nombre=v;}
