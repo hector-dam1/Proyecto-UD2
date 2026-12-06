@@ -6,8 +6,8 @@ import jakarta.persistence.*;
 import jakarta.validation.constraints.*;
 import java.math.BigDecimal;
 import java.time.LocalDate;
-import java.util.ArrayList;
-import java.util.List;
+import java.util.HashSet;
+import java.util.Set;
 
 @Entity
 @Table(name="Mascota")
@@ -22,7 +22,7 @@ public class Mascota {
     @NotBlank @Size(max=30) @Column(name="Num_Chip",nullable=false,unique=true,length=30) private String numChip;
     @DecimalMin("0.01") @Column(name="Peso",precision=6,scale=2) private BigDecimal peso;
     @Column(name="Estado",length=500) private String estado;
-    @OneToMany(mappedBy="mascota",fetch=FetchType.EAGER) @JsonManagedReference("mascota-consultas") private List<Consulta> consultas=new ArrayList<>();
+    @OneToMany(mappedBy="mascota",fetch=FetchType.EAGER) @JsonManagedReference("mascota-consultas") private Set<Consulta> consultas=new HashSet<>();
     public Integer getId(){return id;} public void setId(Integer v){id=v;}
     public Cliente getCliente(){return cliente;} public void setCliente(Cliente v){cliente=v;}
     public String getNombre(){return nombre;} public void setNombre(String v){nombre=v;}
@@ -32,5 +32,5 @@ public class Mascota {
     public String getNumChip(){return numChip;} public void setNumChip(String v){numChip=v;}
     public BigDecimal getPeso(){return peso;} public void setPeso(BigDecimal v){peso=v;}
     public String getEstado(){return estado;} public void setEstado(String v){estado=v;}
-    public List<Consulta> getConsultas(){return consultas;} public void setConsultas(List<Consulta> v){consultas=v;}
+    public Set<Consulta> getConsultas(){return consultas;} public void setConsultas(Set<Consulta> v){consultas=v;}
 }
