@@ -7,7 +7,7 @@ import java.time.LocalDate;
 import java.util.HashSet;
 import java.util.Set;
 
-@Entity @Table(name="Mascota")
+@Entity @Table(name="`Mascota`")
 public class Mascota {
  @Id @GeneratedValue(strategy=GenerationType.IDENTITY) @Column(name="ID_Mascota") private Integer id;
  @ManyToOne(fetch=FetchType.EAGER,optional=false) @JoinColumn(name="ID_Cliente",nullable=false) @JsonBackReference("cliente-mascotas") private Cliente cliente;
