@@ -7,7 +7,7 @@ import java.util.HashSet;
 import java.util.Set;
 
 @Entity
-@Table(name="Cliente")
+@Table(name="`Cliente`")
 public class Cliente {
     @Id @GeneratedValue(strategy=GenerationType.IDENTITY) @Column(name="ID_Cliente") private Integer id;
     @NotBlank @Size(max=15) @Column(name="DNI_NIF",nullable=false,unique=true,length=15) private String dniNif;
