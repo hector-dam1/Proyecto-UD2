@@ -68,7 +68,7 @@ Sustituye `cliente` por `mascota` o `consulta` para el resto de rutas.
 ### POST Mascota
 ```json
 {
-  "cliente": {"id": 1},
+  "clienteId": 1,
   "nombre": "Toby",
   "raza": "Labrador",
   "fechaNacimiento": "2021-05-10",
@@ -82,8 +82,8 @@ Sustituye `cliente` por `mascota` o `consulta` para el resto de rutas.
 ### POST Consulta
 ```json
 {
-  "cliente": {"id": 1},
-  "mascota": {"id": 1},
+  "clienteId": 1,
+  "mascotaId": 1,
   "idVeterinario": 1,
   "fecha": "2026-12-10T10:30:00",
   "nota": "Revisión general",
@@ -91,7 +91,7 @@ Sustituye `cliente` por `mascota` o `consulta` para el resto de rutas.
 }
 ```
 
-En Mascota y Consulta, las referencias se indican mediante los identificadores de registros que ya existan. La mascota indicada en una consulta debe pertenecer al cliente indicado. Los valores permitidos para estado son `Pendiente`, `Asistida` y `No asistida`.
+En Mascota y Consulta, las referencias se indican mediante los campos clienteId y mascotaId, con identificadores de registros que ya existan. La mascota indicada en una consulta debe pertenecer al cliente indicado. Los valores permitidos para estado son `Pendiente`, `Asistida` y `No asistida`.
 
 ## Respuestas HTTP
 - `200 OK`: consulta o actualización correcta.
