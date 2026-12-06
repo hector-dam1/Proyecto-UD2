@@ -4,7 +4,7 @@ import jakarta.persistence.*;
 import jakarta.validation.constraints.*;
 import java.time.LocalDateTime;
 
-@Entity @Table(name="Consulta")
+@Entity @Table(name="`Consulta`")
 public class Consulta {
  @Id @GeneratedValue(strategy=GenerationType.IDENTITY) @Column(name="ID_Consulta") private Integer id;
  @ManyToOne(fetch=FetchType.EAGER,optional=false) @JoinColumn(name="ID_Cliente",nullable=false) @JsonBackReference("cliente-consultas") private Cliente cliente;
