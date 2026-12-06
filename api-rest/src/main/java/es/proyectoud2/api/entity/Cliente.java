@@ -3,8 +3,8 @@ package es.proyectoud2.api.entity;
 import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.*;
-import java.util.ArrayList;
-import java.util.List;
+import java.util.HashSet;
+import java.util.Set;
 
 @Entity
 @Table(name="Cliente")
@@ -16,8 +16,8 @@ public class Cliente {
     @NotBlank @Pattern(regexp="\\+34[0-9]{9}") @Column(name="Telefono",nullable=false,length=16) private String telefono;
     @NotBlank @Size(max=180) @Column(name="Direccion",nullable=false,length=180) private String direccion;
     @Email @Size(max=120) @Column(name="Email",length=120) private String email;
-    @OneToMany(mappedBy="cliente",fetch=FetchType.EAGER) @JsonManagedReference("cliente-mascotas") private List<Mascota> mascotas=new ArrayList<>();
-    @OneToMany(mappedBy="cliente",fetch=FetchType.EAGER) @JsonManagedReference("cliente-consultas") private List<Consulta> consultas=new ArrayList<>();
+    @OneToMany(mappedBy="cliente",fetch=FetchType.EAGER) @JsonManagedReference("cliente-mascotas") private Set<Mascota> mascotas=new HashSet<>();
+    @OneToMany(mappedBy="cliente",fetch=FetchType.EAGER) @JsonManagedReference("cliente-consultas") private Set<Consulta> consultas=new HashSet<>();
     public Integer getId(){return id;} public void setId(Integer v){id=v;}
     public String getDniNif(){return dniNif;} public void setDniNif(String v){dniNif=v;}
     public String getNombre(){return nombre;} public void setNombre(String v){nombre=v;}
@@ -25,6 +25,6 @@ public class Cliente {
     public String getTelefono(){return telefono;} public void setTelefono(String v){telefono=v;}
     public String getDireccion(){return direccion;} public void setDireccion(String v){direccion=v;}
     public String getEmail(){return email;} public void setEmail(String v){email=v;}
-    public List<Mascota> getMascotas(){return mascotas;} public void setMascotas(List<Mascota> v){mascotas=v;}
-    public List<Consulta> getConsultas(){return consultas;} public void setConsultas(List<Consulta> v){consultas=v;}
+    public Set<Mascota> getMascotas(){return mascotas;} public void setMascotas(Set<Mascota> v){mascotas=v;}
+    public Set<Consulta> getConsultas(){return consultas;} public void setConsultas(Set<Consulta> v){consultas=v;}
 }
